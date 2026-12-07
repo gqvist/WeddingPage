@@ -16,7 +16,15 @@ function HelpText({ id, children }) {
   );
 }
 
-export function TextField({ label, type = "text", helpText, autoComplete }) {
+// Other props (required, pattern, title, ...) are passed on to the <input>,
+// so the browser's own form validation can be used.
+export function TextField({
+  label,
+  type = "text",
+  helpText,
+  autoComplete,
+  ...inputProps
+}) {
   const id = useId();
   const helpId = `${id}-help`;
 
@@ -31,6 +39,7 @@ export function TextField({ label, type = "text", helpText, autoComplete }) {
         type={type}
         autoComplete={autoComplete}
         aria-describedby={helpText ? helpId : undefined}
+        {...inputProps}
       />
       {helpText && <HelpText id={helpId}>{helpText}</HelpText>}
     </div>

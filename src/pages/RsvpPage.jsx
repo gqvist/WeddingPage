@@ -17,12 +17,27 @@ const NOT_ATTENDING = "Nej, jag kan tyvärr inte vara med";
 const steps = [
   () => (
     <div className="space-y-5">
+      {/* The browser stops "Nästa" and shows a message if a rule isn't met.
+          pattern: at least one character that isn't a space.
+          title: the text shown when the pattern doesn't match. */}
       <TextField
         label="Förnamn och efternamn"
         autoComplete="name"
         helpText="Om ni är flera i sällskapet svarar du för en person åt gången."
+        required
+        pattern=".*\S.*"
+        title="Fyll i ditt namn."
       />
-      <TextField label="Mejl" type="email" autoComplete="email" />
+      {/* type="email" checks for text@text. The pattern also asks for a dot
+          after the @, so "anna@gmail" isn't accepted. */}
+      <TextField
+        label="Mejl"
+        type="email"
+        autoComplete="email"
+        required
+        pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+        title="Fyll i en mejladress, till exempel namn@exempel.se."
+      />
     </div>
   ),
   () => (
