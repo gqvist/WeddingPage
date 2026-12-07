@@ -16,7 +16,7 @@ function MainPage({ ref, headerTriggerRef }) {
       <div className="relative flex justify-center md:bg-linear-to-b md:from-olive md:from-79% md:to-cream md:to-79%">
         <img
           className={cn(
-            "block aspect-[8/5] w-full object-cover object-bottom",
+            "block aspect-[8/5] w-full object-cover object-[50%_40%]",
             "-scale-x-100", // the design shows the photo mirrored
             "md:w-1/2 md:rounded-[0.3rem]",
           )}
