@@ -1,3 +1,46 @@
+@import 'tailwindcss';
+
+/* Fonts from the Figma design. Only the latin subset is loaded, it covers å, ä and ö. */
+@import '@fontsource/la-belle-aurore/latin.css';
+@import '@fontsource/hedvig-letters-sans/latin.css';
+
+@theme {
+  /* Wedding colors */
+  --color-olive: #7e8243;
+  --color-olive-dark: #6f723b; /* olive mixed with 12% black, used on hover */
+  --color-cream: #fff5e1;
+  --color-cream-dark: #e0d8c6; /* cream mixed with 12% black, used on hover */
+  --color-sand: #d0c094; /* form field borders */
+  --color-khaki: #a7945f; /* "Gå tillbaka" link */
+  --color-taupe: #837d6b; /* help text under form fields */
+
+  --font-sans: 'Avenir Roman', 'Avenir Next', Avenir, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-script: 'La Belle Aurore', cursive; /* handwritten headings */
+  --font-hedvig: 'Hedvig Letters Sans', sans-serif; /* footer */
+
+  /*
+   * The layout switches to desktop above 768px.
+   * 769px keeps 768px wide screens (for example an iPad in portrait) on the mobile layout.
+   * MOBILE_QUERY in src/breakpoints.js must match.
+   */
+  --breakpoint-md: 769px;
+}
+
+@layer base {
+  html {
+    /* Line spacing measured in the Figma design. */
+    line-height: 1.35;
+  }
+
+  /* Smooth scrolling for links like #svara, unless the user has asked for less motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* Avenir is not loaded from the web. These rules use it if it is installed on the device. */
 @font-face {
   font-family: 'Avenir Roman';
   src:
@@ -28,13 +71,4 @@
     local('Avenir Next DemiBold');
   font-style: normal;
   font-weight: 700;
-}
-
-html {
-  font-family: 'Avenir Roman', 'Avenir Next', Avenir, 'Helvetica Neue', Helvetica, Arial, sans-serif;
-}
-
-body {
-  margin: 0;
-  overflow-y: auto;
 }

@@ -1,44 +1,27 @@
-import { useEffect, useRef, useState } from 'react'
-import Header from './components/header/Header.jsx'
-import Mainpage from './components/mainpage/MainPage.jsx'
-import SecondPage from './components/secondpage/SecondPage.jsx'
-import WelcomePage from './components/welcomepage/WelcomePage.jsx'
+import { createHashRouter, RouterProvider } from "react-router";
+import Layout from "./components/layout/Layout.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
+import AdminPage from "./pages/AdminPage.jsx";
+import HomePage from "./pages/HomePage.jsx";
+import RsvpPage from "./pages/RsvpPage.jsx";
+
+// Hash URLs (for example /#/svara) work on GitHub Pages without any server setup.
+// Normal URLs (/svara) would give a 404 there when the page is reloaded.
+const router = createHashRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: "/", element: <HomePage /> },
+      { path: "/om-brollopet", element: <AboutPage /> },
+      { path: "/svara", element: <RsvpPage /> },
+      // Not linked from anywhere, only reached by typing /#/admin.
+      { path: "/admin", element: <AdminPage /> },
+    ],
+  },
+]);
 
 function App() {
-  const headerRef = useRef(null)
-  const welcomeRef = useRef(null)
-  const mainpageBottomRef = useRef(null)
-  const mainpageContentRef = useRef(null)
-  const [headerMode, setHeaderMode] = useState('transparent')
-
-  useEffect(() => {
-    const updateHeaderMode = () => {
-      const headerHeight = headerRef.current?.offsetHeight ?? 0
-      const isMobile = window.matchMedia('(max-width: 768px)').matches
-      const triggerRef = isMobile ? mainpageContentRef.current : mainpageBottomRef.current
-      const triggerTop = triggerRef?.getBoundingClientRect().top ?? Infinity
-
-      setHeaderMode(triggerTop <= headerHeight - 20 ? 'solid' : 'transparent')
-    }
-
-    updateHeaderMode()
-    window.addEventListener('scroll', updateHeaderMode, { passive: true })
-    window.addEventListener('resize', updateHeaderMode)
-
-    return () => {
-      window.removeEventListener('scroll', updateHeaderMode)
-      window.removeEventListener('resize', updateHeaderMode)
-    }
-  }, [])
-
-  return (
-    <main>
-      <Header ref={headerRef} mode={headerMode} />
-      <WelcomePage ref={welcomeRef} />
-      <Mainpage bottomRef={mainpageBottomRef} contentRef={mainpageContentRef} />
-      <SecondPage />
-    </main>
-  )
+  return <RouterProvider router={router} />;
 }
 
-export default App
+export default App;

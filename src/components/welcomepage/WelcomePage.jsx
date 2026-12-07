@@ -1,22 +1,30 @@
-import { forwardRef } from 'react'
-import './WelcomePage.css'
-import welcomeImage from '../../assets/images/welcomeImage.svg'
-import welcomeImageMobile from '../../assets/images/welcomeImageMobile.svg'
+import welcomeImage from "../../assets/images/welcomeImage.svg";
+import welcomeImageMobile from "../../assets/images/welcomeImageMobile.svg";
+import { MOBILE_QUERY } from "../../breakpoints.js";
 
-const WelcomePage = forwardRef(function WelcomePage(props, ref) {
-  const scrollToMainpage = (event) => {
-    if (event.deltaY <= 0) return
-    document.getElementById('mainpage')?.scrollIntoView({ behavior: 'smooth' })
+function WelcomePage({ onScrollDown }) {
+  function handleWheel(event) {
+    const isScrollingDown = event.deltaY > 0;
+    if (isScrollingDown) {
+      onScrollDown();
+    }
   }
 
   return (
-    <section ref={ref} className="welcomepage" onWheel={scrollToMainpage}>
+    <section
+      className="relative min-h-screen overflow-hidden bg-olive"
+      onWheel={handleWheel}
+    >
       <picture>
-        <source media="(max-width: 768px)" srcSet={welcomeImageMobile} />
-        <img className="welcomepage__image" src={welcomeImage} alt="Welcome page image" />
+        <source media={MOBILE_QUERY} srcSet={welcomeImageMobile} />
+        <img
+          className="block h-[105vh] w-full"
+          src={welcomeImage}
+          alt="Välkommen till Anton och Felicias bröllop"
+        />
       </picture>
     </section>
-  )
-})
+  );
+}
 
-export default WelcomePage
+export default WelcomePage;

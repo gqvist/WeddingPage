@@ -1,44 +1,48 @@
-import './MainButton.css'
+import { Link } from "react-router";
+import { cn } from "../../utils/cn.js";
 
+// Full class strings per variant, so Tailwind can find them when it scans the code.
+const variantClasses = {
+  olive: "bg-olive text-cream hover:bg-olive-dark focus-visible:outline-olive",
+  cream: "bg-cream text-olive hover:bg-cream-dark focus-visible:outline-cream",
+};
+
+const baseClasses = cn(
+  "inline-flex w-fit cursor-pointer items-center justify-center",
+  "h-9 rounded-[0.3rem] px-8 text-[0.9375rem] leading-none no-underline",
+  "md:h-10 md:px-9 md:text-[1.0625rem]",
+  "transition duration-200 active:translate-y-px",
+  "focus-visible:outline-2 focus-visible:outline-offset-3",
+);
+
+/**
+ * Renders a link to a page in the app when `to` is given, otherwise a button.
+ * variant: 'olive' (olive background, cream text) or 'cream' (cream background, olive text).
+ */
 function MainButton({
-  href,
+  to,
+  state,
+  variant = "olive",
+  className,
+  type = "button",
   children,
-  className = '',
-  backgroundColor = '#7E8243',
-  target,
-  rel,
-  type = 'button',
-  style,
   ...props
 }) {
-  const classes = ['main-button', className].filter(Boolean).join(' ')
-  const buttonStyle = {
-    '--main-button-bg': backgroundColor,
-    ...style,
-  }
+  const classes = cn(baseClasses, variantClasses[variant], className);
 
-  if (href) {
-    const linkRel = target === '_blank' && !rel ? 'noreferrer' : rel
-
+  if (to) {
     return (
-      <a
-        className={classes}
-        href={href}
-        target={target}
-        rel={linkRel}
-        style={buttonStyle}
-        {...props}
-      >
+      <Link className={classes} to={to} state={state} {...props}>
         {children}
-      </a>
-    )
+      </Link>
+    );
   }
 
   return (
-    <button className={classes} type={type} style={buttonStyle} {...props}>
+    <button className={classes} type={type} {...props}>
       {children}
     </button>
-  )
+  );
 }
 
-export default MainButton
+export default MainButton;
